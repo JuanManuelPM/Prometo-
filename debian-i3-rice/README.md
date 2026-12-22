@@ -37,13 +37,13 @@ No agrega repositorios externos ni instala Regolith, GNOME, KDE, drivers propiet
 Cerrá sesión y elegí **i3** en el selector de sesiones. Para revisar el sistema:
 
 ```bash
-./scripts/doctor.sh
+bash ./scripts/doctor.sh
 ```
 
 Para actualizar los paquetes del rice:
 
 ```bash
-./scripts/update.sh
+bash ./scripts/update.sh
 ```
 
 ## Personalización
