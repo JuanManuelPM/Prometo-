@@ -1,0 +1,68 @@
+# Prometeo i3 Rice - X11
+# Editá este archivo a gusto. Modificá ~/.config/i3/config para aplicar cambios.
+
+set $mod Mod4
+font pango:JetBrains Mono 10
+
+# Apariencia sobria: negro y naranja.
+client.focused          #d65a1f #202020 #ffffff #d65a1f #d65a1f
+client.focused_inactive #333333 #171717 #aaaaaa #333333 #333333
+client.unfocused        #222222 #111111 #888888 #222222 #222222
+client.urgent           #cc4444 #550000 #ffffff #900000 #900000
+
+floating_modifier $mod
+tiling_drag modifier titlebar
+
+# Aplicaciones
+bindsym $mod+Return exec kitty
+bindsym $mod+d exec rofi -show drun
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec --no-startup-id i3-nagbar -t warning -m '¿Salir de i3?' -B 'Salir' 'i3-msg exit'
+
+# Navegación
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+# Layouts y ventanas
+bindsym $mod+v split v
+bindsym $mod+b split h
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+
+# Workspaces
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+
+# Utilidades
+bindsym Print exec flameshot gui
+bindsym $mod+Shift+p exec rofi -show power-menu
+exec --no-startup-id dunst
+exec --no-startup-id picom
