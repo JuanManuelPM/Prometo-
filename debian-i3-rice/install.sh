@@ -17,7 +17,7 @@ die(){ printf '\nERROR: %s\n' "$*" >&2; exit 1; }
 command -v apt-get >/dev/null || die "No se encontró APT."
 command -v sudo >/dev/null || die "Instalá sudo y agregá tu usuario al grupo sudo."
 
-if ! ping -c1 -W3 deb.debian.org >/dev/null 2>&1; then
+if ! getent hosts deb.debian.org >/dev/null 2>&1; then
   log "No se pudo verificar conexión con deb.debian.org. Revisá Internet/DNS."
   read -r -p "¿Continuar de todos modos? [s/N] " answer
   [[ "$answer" =~ ^[sS]$ ]] || exit 1
